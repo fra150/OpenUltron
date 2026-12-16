@@ -15,7 +15,7 @@ import threading
 
 import numpy as np
 
-VOICE = os.environ.get("ULTRON_VOICE", "en-US-ChristopherNeural")
+VOICE = os.environ.get("ULTRON_VOICE", "it-IT-DiegoNeural")
 PITCH = os.environ.get("ULTRON_PITCH", "-12Hz")
 RATE = os.environ.get("ULTRON_RATE", "-6%")
 # Hindi (Devanagari) read by an English voice comes out mangled: it gets a Hindi voice.
@@ -37,7 +37,7 @@ def is_hindi(text: str) -> bool:
         return True
     words = re.findall(r"[a-z]+", text.lower())
     hits = sum(w in _HINGLISH for w in words)
-    return hits >= 2 and hits >= 0.25 * len(words)
+    return any(w in _HINGLISH - {"se", "ne", "hai"} for w in words) and hits >= 2 and hits >= 0.25 * len(words)
 
 
 def fx(audio: np.ndarray, sr: int, amount: float | None = None) -> np.ndarray:
